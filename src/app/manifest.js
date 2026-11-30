@@ -1,22 +1,22 @@
-export default function mainfest() {
+export default function manifest() {
     return {
-        name: 'Mi aplicación PWA',
-        short_name: 'PWA App',
-        description: 'Aplicación PWA construida con Next.js',
+        name: 'CacaoExpress',
+        short_name: 'CacaoExpress',
+        description: 'Descubre a la ruta del CacaoExpress y explora la riqueza cultural y natural de Tabasco.',
         start_url: '/',
         display: 'standalone',
-        background_color: '#F03E7C',
-        theme_color: '#F9FAFB',
+        background_color: '#Ffffff',
+        theme_color: '#664536',
         icons: [
             {
-                src: '/icons1.png',
+                src: '/CE_LOGO.svg',
                 sizes: '192x192',
-                type: 'image/png',
+                type: 'image/svg+xml',
             },
             {
-                scr: '/icons1.png',
+                src: '/CE_LOGO.svg',
                 sizes: '48x48',
-                type: 'image/png'
+                type: 'image/svg+xml',
             }
         ]
     }

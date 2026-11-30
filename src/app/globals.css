@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "LEMONMILK";
+  src: url("/fuentes/LEMONMILK-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: normal;
+}
+
 :root {
   --background: #f7f5f5;
   --foreground: #171717;
@@ -21,6 +28,32 @@
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: #664536;
+  font-family: 'LEMONMILK';
+}
+
+header {
+  font-family: 'LEMONMILK', normal;
+  font-style: normal;
+  position: absolute;
+  width: 100%;
+  height: 100px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+header ul {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+}
+
+header ul li a {
+  padding: 10px;
 }

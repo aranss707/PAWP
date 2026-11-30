@@ -2,66 +2,85 @@
 <svg id="Tabasco" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1855.51 823.37">
   <defs>
     <style>
+    a:hover path,
+a:hover polygon {
+    fill: yellow;
+}
+      /* Tenosique */
       .cls-1 {
-        fill: #6db79d;
+        fill: #011c13;
       }
-
+      /* Centro */
       .cls-2 {
         fill: #3671a2;
       }
 
+      /* Centla */
       .cls-3 {
         fill: #da3148;
       }
 
+      /* Teapa */
       .cls-4 {
         fill: #664536;
       }
 
+      /* Macuspana */
       .cls-5 {
         fill: #c04556;
       }
 
+      /* Jalapa */
       .cls-6 {
         fill: #8f614d;
       }
 
+      /* Balancan */
       .cls-7 {
         fill: #21966d;
       }
 
+      /* Paraiso */
       .cls-8 {
         fill: #e3a8b4;
       }
 
+      /* Cardenas */
       .cls-9 {
         fill: #c56779;
       }
 
+      /* Comalcalco */
       .cls-10 {
         fill: #f0859e;
       }
 
+      /* Jonuta */
       .cls-11 {
         fill: #da5e6f;
       }
 
+      /* Tacotalpa */
       .cls-12 {
         fill: #ba7e63;
       }
 
+      /* Nacajuca */
       .cls-13 {
         fill: #4084be;
       }
 
+      /* Jalpa_de_Mendez */
       .cls-14 {
         fill: #31638e;
       }
 
+      /* Emliano_Zapata */
       .cls-15 {
         fill: #83c7af;
       }
 
+      /* Huimanguillo, Cunduacan */
       .cls-16 {
         fill: #e3788c;
       }
@@ -126,10 +145,7 @@
 
 <!-- COLOR DE SELECCION -->
 <style>
-  a:hover path,
-a:hover polygon {
-    fill: yellow;
-}
+  
 </style>
 
 </svg>

@@ -1,23 +1,28 @@
-'use client'
-
-import { useState } from "react";
 import Image from "next/image";
+import header from "./globals.css"; 
 
 export default function HeaderCacaoExpress () {
     
     return (
       
         <> 
-        <header className="absolute top-0 left-0 w-full bg-white shadow-md p-4 flex items-center justify-between">
+        <header className="">
           <div>
-            <Image src="/CE_LOGO1.svg" alt="Cacao Express" width={100} height={200} className= "h-16 w-auto"/>
+            <Image
+              src="/CE_LOGO1.svg"
+              alt="Cacao Express"
+              width={327}
+              height={175}
+              loading="eager"
+              className="h-16 w-auto"
+            />
           </div>
           <div>
             <nav>
-              <ul className="flex space-x-4">
-                <li><a href="/" className="text-gray-700 hover:text-gray-900">Inicio</a></li>
-                <li><a href="/" className="text-gray-700 hover:text-gray-900">Municipios</a></li>
-                <li><a href="/" className="text-gray-700 hover:text-gray-900">Contacto</a></li>
+              <ul>
+                <li><a href="/" >Inicio</a></li>
+                <li><a href="/" >Municipios</a></li>
+                <li><a href="/" >Contacto</a></li>
               </ul>
             </nav>
           </div>
