@@ -21,7 +21,6 @@ export default function HeaderCacaoExpress () {
               <ul>
                 <li><a href="/" >Inicio</a></li>
                 <li><a href="/login" >Login</a></li>
-                <li><a href="/" >Contacto</a></li>
               </ul>
             </nav>
           </div>

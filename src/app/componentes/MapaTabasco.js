@@ -232,7 +232,42 @@ export default function MapaTabasco() {
             )}
           </section>
         </div>
-      )}
+      )} <div className="flex flex-col items-center gap-4 py-6">
+
+    <h3 className="text-sm font-semibold text-[#573923]">
+        Regiones de Tabasco
+    </h3>
+
+    <div className="flex flex-wrap justify-center gap-5">
+
+        {[
+            { nombre: "Centro", color: "#B88760" },
+            { nombre: "Chontalpa", color: "#82936B" },
+            { nombre: "Sierra", color: "#52715B" },
+            { nombre: "Pantanos", color: "#779C98" },
+            { nombre: "Ríos", color: "#CBA66C" }
+
+        ].map(region => (
+
+            <div
+                key={region.nombre}
+                className="flex items-center gap-2"
+            >
+                <span
+                    className="w-4 h-4 rounded-sm"
+                    style={{ backgroundColor: region.color }}
+                />
+
+                <span className="text-sm text-[#704B31]">
+                    {region.nombre}
+                </span>
+            </div>
+
+        ))}
+
+    </div>
+
+</div>
     </section>
   );
 }
