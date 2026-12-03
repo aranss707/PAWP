@@ -57,3 +57,171 @@ header ul {
 header ul li a {
   padding: 10px;
 }
+
+/* Portada y mapa interactivo */
+body {
+  background: #f7f5f2;
+  color: #49352b;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+header {
+  position: relative;
+  z-index: 20;
+  min-height: 88px;
+  height: auto;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(55, 35, 22, .08);
+}
+
+header ul li a {
+  color: #664536;
+  text-decoration: none;
+  font-size: .82rem;
+  transition: color .2s ease;
+}
+
+header ul li a:hover { color: #b56b45; }
+
+.inicio-portada {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  padding: 4rem clamp(1.25rem, 7vw, 7rem);
+  background: linear-gradient(110deg, rgba(45, 31, 23, .82), rgba(80, 48, 32, .36)),
+    radial-gradient(ellipse at 75% 30%, #c48b5b, #664536 65%, #38291f);
+  color: white;
+}
+
+.inicio-contenido { max-width: 760px; }
+.inicio-etiqueta, .mapa-etiqueta {
+  margin: 0 0 .65rem;
+  color: #b9784e;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.inicio-portada .inicio-etiqueta { color: #f0c69f; }
+.inicio-portada h1 {
+  max-width: 700px;
+  margin: 0;
+  font-family: "LEMONMILK", sans-serif;
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  line-height: 1.12;
+  color: white;
+}
+.inicio-portada p:not(.inicio-etiqueta) {
+  max-width: 580px;
+  margin: 1rem 0 1.5rem;
+  color: #f7eee7;
+  line-height: 1.7;
+}
+.inicio-boton {
+  display: inline-block;
+  padding: .8rem 1.25rem;
+  border-radius: 999px;
+  background: #f0c69f;
+  color: #49352b;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform .2s, background .2s;
+}
+.inicio-boton:hover { transform: translateY(-2px); background: #fff; }
+.contenedor-principal { width: min(1200px, 100%); margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+
+.mapa-seccion { width: 100%; }
+.mapa-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.mapa-encabezado h2 {
+  margin: 0;
+  color: #49352b;
+  font-family: "LEMONMILK", sans-serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  line-height: 1.35;
+}
+.mapa-encabezado p:not(.mapa-etiqueta) { margin: .65rem 0 0; color: #75665d; line-height: 1.6; }
+.mapa-contador { white-space: nowrap; padding: .45rem .8rem; border-radius: 999px; background: #efe4d9; color: #79543d; font-size: .8rem; font-weight: 700; }
+.mapa-svg-contenedor {
+  width: 100%;
+  overflow: hidden;
+  padding: 1rem;
+  border: 1px solid #eee5dc;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(68, 45, 29, .08);
+}
+.mapa-svg-contenedor svg { display: block; width: 100%; height: auto; max-height: 620px; }
+.mapa-svg-contenedor [data-municipio] {
+  cursor: pointer;
+  stroke: rgba(255,255,255,.8);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  transition: fill .16s ease, filter .16s ease, stroke-width .16s ease;
+  outline: none;
+}
+.mapa-svg-contenedor [data-municipio]:hover,
+.mapa-svg-contenedor [data-municipio]:focus-visible,
+.mapa-svg-contenedor [data-municipio]:focus {
+  fill: #f3c65e !important;
+  stroke: #664536;
+  stroke-width: 4px;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.2));
+}
+.mapa-ayuda { margin: .9rem 0 0; text-align: center; color: #81746c; font-size: .8rem; }
+.mapa-cargando { padding: 1.5rem; text-align: center; color: #79543d; }
+.mapa-error { padding: 1rem; border-radius: 12px; background: #fff0ed; color: #9d3529; }
+.modal-fondo {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(27, 20, 16, .62);
+  backdrop-filter: blur(4px);
+}
+.modal-municipio {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: min(85vh, 850px);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: 20px;
+  background: #fffdfb;
+  box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
+.modal-cerrar {
+  position: absolute;
+  top: .8rem;
+  right: 1rem;
+  border: 0;
+  background: transparent;
+  color: #664536;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-municipio h3 { margin: 0 2rem .35rem 0; color: #664536; font-family: "LEMONMILK", sans-serif; font-size: 1.5rem; }
+.modal-municipio h4 { margin: 1.5rem 0 .8rem; color: #664536; font-size: 1rem; }
+.municipio-region { margin: 0; color: #98745c; font-size: .85rem; }
+.lugares-lista { display: grid; gap: .8rem; }
+.lugar-card { padding: 1rem; border: 1px solid #eee3d9; border-radius: 13px; background: white; }
+.lugar-card h5 { margin: 0; color: #533b2e; font-size: 1rem; }
+.lugar-card p { margin: .5rem 0 0; color: #6f625a; font-size: .88rem; line-height: 1.55; }
+.lugar-card .lugar-categorias { color: #a56c45; font-size: .75rem; font-weight: 700; }
+.lugar-card a { display: inline-block; margin-top: .7rem; color: #95603e; font-weight: 700; font-size: .85rem; }
+@media (max-width: 700px) {
+  header { min-height: 76px; padding: .65rem; }
+  header img { max-width: 175px; }
+  header ul { gap: 0; padding: 0; }
+  header ul li a { padding: .35rem; font-size: .68rem; }
+  .inicio-portada { min-height: 300px; padding-top: 3rem; padding-bottom: 3rem; }
+  .mapa-encabezado { align-items: start; flex-direction: column; }
+  .mapa-svg-contenedor { padding: .25rem; border-radius: 12px; }
+}
