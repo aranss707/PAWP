@@ -1,87 +1,164 @@
-const CACHE_NAME = 'v2-cache-app';
-const IMAGE_CACHE_NAME = 'imagenes-app-v2';
-const STATIC_ASSETS = ['/'];
+const CACHE_NAME = "cacaoexpress-static-v3";
+const IMAGE_CACHE_NAME = "cacaoexpress-images-v3";
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
-  );
-  self.skipWaiting();
-});
+const STATIC_ASSETS = [
+    "/MapaTabasco.xml",
+    "/CE_LOGO1.svg"
+];
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) =>
-      Promise.all(
-        cacheNames
-          .filter((cache) => cache !== CACHE_NAME && cache !== IMAGE_CACHE_NAME)
-          .map((cache) => caches.delete(cache))
-      )
-    )
-  );
-  self.clients.claim();
-});
+// INSTALACIÓN
+self.addEventListener("install", (event) => {
+    event.waitUntil(
+        caches.open(CACHE_NAME).then(async (cache) => {
+            await Promise.allSettled(
+                STATIC_ASSETS.map((asset) => cache.add(asset))
+            );
 
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) return;
-
-  const url = new URL(event.request.url);
-
-  // Las respuestas de Supabase contienen datos dinámicos. No deben almacenarse
-  // en caché: dos consultas al mismo endpoint pueden tener filtros distintos.
-  if (url.hostname.endsWith('supabase.co')) {
-    event.respondWith(fetch(event.request, { cache: 'no-store' }));
-    return;
-  }
-
-  // Las imágenes optimizadas de Next.js pueden usar una caché independiente.
-  if (url.pathname.startsWith('/_next/image')) {
-    event.respondWith(
-      caches.open(IMAGE_CACHE_NAME).then(async (cache) => {
-        const cached = await cache.match(event.request);
-        if (cached) return cached;
-        const response = await fetch(event.request);
-        if (response && response.ok) await cache.put(event.request, response.clone());
-        return response;
-      })
+            await self.skipWaiting();
+        })
     );
-    return;
-  }
+});
 
-  // Network first para el resto de los recursos de la aplicación.
-  event.respondWith(
-    fetch(event.request)
-      .then(async (response) => {
-        if (response && response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put(event.request, response.clone());
-        }
-        const url = new URL(event.request.url);
+// ACTIVACIÓN
+self.addEventListener("activate", (event) => {
+    event.waitUntil(
+        (async () => {
+            const cacheNames = await caches.keys();
 
-// No almacenar operaciones de escritura.
-if (event.request.method !== "GET") {
-    return;
-}
+            await Promise.all(
+                cacheNames
+                    .filter((name) =>
+                        name === "v2-cache-app" ||
+                        name === "imagenes-app-v2" ||
+                        (
+                            name.startsWith("cacaoexpress-") &&
+                            name !== CACHE_NAME &&
+                            name !== IMAGE_CACHE_NAME
+                        )
+                    )
+                    .map((name) => caches.delete(name))
+            );
 
-// No almacenar solicitudes externas, incluyendo Supabase.
-if (url.origin !== self.location.origin) {
-    return;
-}
+            await self.clients.claim();
+        })()
+    );
+});
 
-// No almacenar páginas privadas ni respuestas de Next.js.
-if (
-    url.pathname === "/admin" ||
-    url.pathname.startsWith("/admin/") ||
-    url.pathname === "/login" ||
-    url.pathname.startsWith("/login/") ||
-    url.pathname.startsWith("/api/") ||
-    url.searchParams.has("_rsc") ||
-    event.request.headers.has("RSC") ||
-    event.request.mode === "navigate"
-) {
-    return;
-}        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
+// INTERCEPTAR SOLICITUDES
+self.addEventListener("fetch", (event) => {
+    const request = event.request;
+    const url = new URL(request.url);
+
+    // Ignorar operaciones de escritura.
+    if (request.method !== "GET") return;
+
+    // Ignorar protocolos distintos de HTTP y HTTPS.
+    if (!["http:", "https:"].includes(url.protocol)) return;
+
+    // Ignorar solicitudes externas, incluyendo Supabase.
+    if (url.origin !== self.location.origin) return;
+
+    // Ignorar rutas privadas y API.
+    if (
+        url.pathname === "/admin" ||
+        url.pathname.startsWith("/admin/") ||
+        url.pathname === "/login" ||
+        url.pathname.startsWith("/login/") ||
+        url.pathname === "/api" ||
+        url.pathname.startsWith("/api/") ||
+        url.pathname.startsWith("/auth/")
+    ) {
+        return;
+    }
+
+    // Ignorar solicitudes internas de Next.js.
+    if (
+        url.searchParams.has("_rsc") ||
+        request.headers.has("RSC") ||
+        request.headers.has("Next-Router-State-Tree") ||
+        request.headers.has("Next-Router-Prefetch")
+    ) {
+        return;
+    }
+
+    // Las navegaciones serán gestionadas por el navegador.
+    if (request.mode === "navigate") return;
+
+    // Ignorar solicitudes autenticadas.
+    if (request.headers.has("Authorization")) return;
+
+    // CACHÉ DE IMÁGENES
+    const isImage =
+        request.destination === "image" ||
+        url.pathname.startsWith("/_next/image");
+
+    if (isImage) {
+        event.respondWith(
+            (async () => {
+                const cache = await caches.open(IMAGE_CACHE_NAME);
+                const cached = await cache.match(request);
+
+                if (cached) return cached;
+
+                const response = await fetch(request);
+
+                if (
+                    response.ok &&
+                    !/no-store|private/i.test(
+                        response.headers.get("Cache-Control") || ""
+                    )
+                ) {
+                    try {
+                        await cache.put(request, response.clone());
+                    } catch (error) {
+                        console.warn("Error al guardar imagen:", error);
+                    }
+                }
+
+                return response;
+            })()
+        );
+
+        return;
+    }
+
+    // Solo almacenar recursos estáticos públicos.
+    const isStatic =
+        url.pathname.startsWith("/_next/static/") ||
+        STATIC_ASSETS.includes(url.pathname) ||
+        ["style", "script", "font"].includes(request.destination);
+
+    if (!isStatic) return;
+
+    // NETWORK FIRST PARA RECURSOS ESTÁTICOS
+    event.respondWith(
+        (async () => {
+            const cache = await caches.open(CACHE_NAME);
+
+            try {
+                const response = await fetch(request);
+
+                if (
+                    response.ok &&
+                    !/no-store|private/i.test(
+                        response.headers.get("Cache-Control") || ""
+                    )
+                ) {
+                    try {
+                        await cache.put(request, response.clone());
+                    } catch (error) {
+                        console.warn("Error de caché:", error);
+                    }
+                }
+
+                return response;
+            } catch (error) {
+                const cached = await cache.match(request);
+
+                if (cached) return cached;
+
+                return Response.error();
+            }
+        })()
+    );
 });
